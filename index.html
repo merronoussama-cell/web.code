@@ -55,6 +55,19 @@ button,input,select,textarea{font:inherit;border-radius:var(--radius-sm)}
 .whatsapp svg{width:28px;height:28px;stroke:#fff;stroke-width:2}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #806df0;outline-offset:3px}
 @media(max-width:560px){.card{border-radius:21px}.whatsapp{width:56px;height:56px}}
+
+/* Tactile micro-interactions: hover lift, press feedback and touch ripple */
+.interactive-control{position:relative;isolation:isolate;overflow:hidden;transform:translate3d(0,0,0);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,background-color .28s ease,border-color .28s ease}
+.interactive-control:hover{transform:translateY(-3px)}
+.interactive-control:active{transform:translateY(1px) scale(.965);transition-duration:.09s}
+.interactive-control .tap-ripple{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;width:12px;height:12px;left:var(--tap-x,50%);top:var(--tap-y,50%);background:currentColor;opacity:.18;transform:translate(-50%,-50%) scale(0);animation:tap-ripple .58s ease-out forwards}
+@keyframes tap-ripple{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
+.nav-cta:hover,.card-cta:hover,.button:hover{box-shadow:0 10px 25px #21184a1c}
+.whatsapp.interactive-control:hover{box-shadow:0 13px 30px #128c4b55,0 0 0 7px #25d36620}
+.whatsapp.interactive-control:active{transform:scale(.91)}
+.links a.interactive-control:hover{color:#6f5bd3}
+@media(hover:none){.interactive-control:hover{transform:none}.interactive-control:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.interactive-control,.interactive-control .tap-ripple{transition:none;animation:none!important}.interactive-control:hover,.interactive-control:active{transform:none}}
 </style></head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap nav"><a class="brand" href="#top">web<i>.</i>code</a><nav class="links" id="primary-navigation" aria-label="Primary navigation"><a href="#work" data-en="Selected work" data-ar="أعمال مختارة">Selected work</a><a href="#services" data-en="What we do" data-ar="خدماتنا">What we do</a><a href="#process" data-en="Our approach" data-ar="منهجيتنا">Our approach</a><a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a></nav><div style="display:flex;align-items:center;gap:18px"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">☰</button><label class="sr-only" for="lang">Choose language</label><select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option></select><a class="nav-cta" href="#contact" data-en="START A PROJECT ↗" data-ar="ابدأ مشروعك ↗">START A PROJECT ↗</a></div></div></header>
@@ -186,4 +199,19 @@ function setLanguage(code){
 }
 languageSelect.addEventListener('change',()=>{setLanguage(languageSelect.value);menuToggle.setAttribute('aria-label',copy[languageSelect.value]?.['Open navigation']||'Open navigation');});
 
+
+// Make every primary action feel responsive on mouse, keyboard and touch.
+document.querySelectorAll('a,button,[role="button"]').forEach(control=>{
+ control.classList.add('interactive-control');
+ control.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  const rect=control.getBoundingClientRect();
+  control.style.setProperty('--tap-x',(event.clientX-rect.left)+'px');
+  control.style.setProperty('--tap-y',(event.clientY-rect.top)+'px');
+  const ripple=document.createElement('span');
+  ripple.className='tap-ripple';
+  control.appendChild(ripple);
+  ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
+ });
+});
 </script></body></html>
