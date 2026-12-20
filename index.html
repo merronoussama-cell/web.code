@@ -136,7 +136,7 @@ function setLanguage(code){
  });
  document.querySelectorAll('h3,p,li,.plan,.pages,.card-cta,.popular,.project-meta span,.service h3,.service p,.step strong,.step p,footer .foot span,footer .foot a,.tag,.head .eyebrow,.process-copy > .eyebrow,.contact .eyebrow').forEach(el=>{
   if(el.closest('[data-en]'))return;
-  if(!originals.has(el))originals.set(el,el.textContent.trim());
+  if(!originals.has(el))originals.set(el,el.classList.contains('card-cta')?(el.childNodes[0]?.textContent||'').trim():el.textContent.trim());
   const original=originals.get(el);
   const translated=code==='en'?original:(copy[code]?.[original]||original);
   if(el.classList.contains('card-cta')){
