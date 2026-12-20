@@ -3,17 +3,20 @@
 Independent digital studio website.
 
 ## Current build
-- Responsive one-page studio website
-- English / Arabic language switch
-- Mobile navigation menu
-- Selected concept directions (clearly labelled as concepts)
+- Responsive, single-page studio website
+- Four languages: English, Spanish, French and Arabic (with RTL layout)
+- Mobile navigation with keyboard and accessibility support
+- Selected concept directions, clearly labelled as concepts rather than client work
 - Services, process, pricing and WhatsApp contact
-- Reduced-motion support and keyboard focus states
+- Reduced-motion support and visible keyboard focus states
+- No framework or build step required
 
 ## Packages
 - Starter — 3 pages — $120
 - Business — up to 7 pages — $469
 - Premium — up to 20 pages — $999
+
+The packages include the listed design and website features. Domain registration, paid hosting and third-party services are not included. E-commerce and additional features are quoted separately.
 
 ## Contact
 WhatsApp: https://wa.me/212707264320
@@ -22,4 +25,4 @@ WhatsApp: https://wa.me/212707264320
 Open `index.html` in a browser. No build step or package installation is required.
 
 ## Deployment
-Not deployed yet. Publish only after the project owner explicitly approves.
+This project is not approved for publication yet. Do not deploy or publish it until the project owner explicitly approves.
