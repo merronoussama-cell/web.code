@@ -97,7 +97,7 @@ Object.assign(copy.fr,{"Digital<br>experiences<br><span class='outline'>made</sp
 
 Object.assign(copy.es,{
 "CONCEPT":"CONCEPTO","01 / CONCEPT":"01 / CONCEPTO","02 / CONCEPT":"02 / CONCEPTO","03 / CONCEPT":"03 / CONCEPTO","04 / CONCEPT":"04 / CONCEPTO",
-"© 2026 web.code® — Independent digital studio.":"© 2026 web.code® — Estudio digital independiente.","DESIGNED WITH INTENTION · BUILT TO PERFORM":"DISEÑADO CON INTENCIÓN · CREADO PARA RENDIR","BACK TO TOP ↑":"VOLVER ARRIBA ↑","Open navigation":"Abrir navegación","Close navigation":"Cerrar navegación",
+"© 2026 web.code® — Independent digital studio.":"© 2026 web.code® — Estudio digital independiente.","DESIGNED WITH INTENTION · BUILT TO PERFORM":"DISEÑADO CON INTENCIÓN · CREADO PARA RENDIR","BACK TO TOP ↑":"VOLVER ARRIBA ↑","Open navigation":"Abrir navegación","Close navigation":"Cerrar navegación","Choose language":"Elegir idioma","Contact web.code on WhatsApp":"Contactar con web.code por WhatsApp",
 "DESIGN / 001":"DISEÑO / 001","FORM MEETS FUNCTION ↗":"FORMA Y FUNCIÓN ↗",
 "STRATEGY · DESIGN · DEVELOPMENT":"ESTRATEGIA · DISEÑO · DESARROLLO",
 "Digital craft":"Creatividad digital","Web design":"Diseño web","Creative development":"Desarrollo creativo",
@@ -108,7 +108,7 @@ Object.assign(copy.es,{
 });
 Object.assign(copy.fr,{
 "CONCEPT":"CONCEPT","01 / CONCEPT":"01 / CONCEPT","02 / CONCEPT":"02 / CONCEPT","03 / CONCEPT":"03 / CONCEPT","04 / CONCEPT":"04 / CONCEPT",
-"© 2026 web.code® — Independent digital studio.":"© 2026 web.code® — Studio numérique indépendant.","DESIGNED WITH INTENTION · BUILT TO PERFORM":"CONÇU AVEC INTENTION · PENSÉ POUR PERFORMER","BACK TO TOP ↑":"RETOUR EN HAUT ↑","Open navigation":"Ouvrir la navigation","Close navigation":"Fermer la navigation",
+"© 2026 web.code® — Independent digital studio.":"© 2026 web.code® — Studio numérique indépendant.","DESIGNED WITH INTENTION · BUILT TO PERFORM":"CONÇU AVEC INTENTION · PENSÉ POUR PERFORMER","BACK TO TOP ↑":"RETOUR EN HAUT ↑","Open navigation":"Ouvrir la navigation","Close navigation":"Fermer la navigation","Choose language":"Choisir la langue","Contact web.code on WhatsApp":"Contacter web.code sur WhatsApp",
 "STRATEGY · DESIGN · DEVELOPMENT":"STRATÉGIE · DESIGN · DÉVELOPPEMENT",
 "Digital craft":"Création numérique","Web design":"Design web","Creative development":"Développement créatif",
 "01 / SELECTED DIRECTIONS":"01 / SÉLECTION DE PROJETS","02 / WHAT WE DO":"02 / NOS SERVICES","03 / OUR APPROACH":"03 / NOTRE APPROCHE","04 / TRANSPARENT PRICING":"04 / TARIFS TRANSPARENTS","05 / HAVE A PROJECT IN MIND?":"05 / UN PROJET EN TÊTE ?",
@@ -117,7 +117,7 @@ Object.assign(copy.fr,{
 });
 Object.assign(copy.ar,{
 "CONCEPT":"تصور","01 / CONCEPT":"01 / تصور","02 / CONCEPT":"02 / تصور","03 / CONCEPT":"03 / تصور","04 / CONCEPT":"04 / تصور",
-"© 2026 web.code® — Independent digital studio.":"© 2026 web.code® — استوديو رقمي مستقل.","DESIGNED WITH INTENTION · BUILT TO PERFORM":"تصميم مدروس · أداء متميز","BACK TO TOP ↑":"العودة إلى الأعلى ↑","Open navigation":"فتح القائمة","Close navigation":"إغلاق القائمة",
+"© 2026 web.code® — Independent digital studio.":"© 2026 web.code® — استوديو رقمي مستقل.","DESIGNED WITH INTENTION · BUILT TO PERFORM":"تصميم مدروس · أداء متميز","BACK TO TOP ↑":"العودة إلى الأعلى ↑","Open navigation":"فتح القائمة","Close navigation":"إغلاق القائمة","Choose language":"اختر اللغة","Contact web.code on WhatsApp":"تواصل مع web.code عبر واتساب",
 "DESIGN / 001":"تصميم / 001","FORM MEETS FUNCTION ↗":"الشكل يلتقي بالوظيفة ↗",
 "STRATEGY · DESIGN · DEVELOPMENT":"استراتيجية · تصميم · تطوير",
 "Digital craft":"إبداع رقمي","Web design":"تصميم المواقع","Creative development":"تطوير إبداعي",
@@ -130,6 +130,8 @@ function setLanguage(code){
  const rtl=code==='ar';
  document.documentElement.lang=code;
  document.document.documentElement.dir=rtl?'rtl':'ltr';
+ languageSelect.setAttribute('aria-label',copy[code]?.['Choose language']||'Choose language');
+ document.querySelector('.whatsapp')?.setAttribute('aria-label',copy[code]?.['Contact web.code on WhatsApp']||'Contact web.code on WhatsApp');
  document.querySelectorAll('[data-en]').forEach(el=>{
   const translated=code==='en'?el.dataset.en:(copy[code]?.[el.dataset.en]||el.dataset[code]||el.dataset.en);
   el.innerHTML=translated;
