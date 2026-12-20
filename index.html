@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7f5"><meta property="og:title" content="web.code® — Digital experiences, carefully made."><meta property="og:description" content="Independent digital studio crafting distinctive websites and digital experiences."><meta property="og:type" content="website"><meta name="description" content="web.code — Independent digital studio crafting distinctive websites and digital experiences.">
+<meta name="theme-color" content="#f7f7f5"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2317171e%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2240%22 font-weight=%22800%22 fill=%22%23806df0%22%3E.%3C/text%3E%3C/svg%3E"><meta property="og:title" content="web.code® — Digital experiences, carefully made."><meta property="og:description" content="Independent digital studio crafting distinctive websites and digital experiences."><meta property="og:type" content="website"><meta name="description" content="web.code — Independent digital studio crafting distinctive websites and digital experiences.">
 <title>web.code® — Digital experiences, carefully made.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -129,7 +129,7 @@ const originals=new WeakMap();
 function setLanguage(code){
  const rtl=code==='ar';
  document.documentElement.lang=code;
- document.document.documentElement.dir=rtl?'rtl':'ltr';
+ document.documentElement.dir=rtl?'rtl':'ltr';
  languageSelect.setAttribute('aria-label',copy[code]?.['Choose language']||'Choose language');
  document.querySelector('.whatsapp')?.setAttribute('aria-label',copy[code]?.['Contact web.code on WhatsApp']||'Contact web.code on WhatsApp');
  document.querySelectorAll('[data-en]').forEach(el=>{
