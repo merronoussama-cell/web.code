@@ -68,6 +68,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .links a.interactive-control:hover{color:#6f5bd3}
 @media(hover:none){.interactive-control:hover{transform:none}.interactive-control:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){.interactive-control,.interactive-control .tap-ripple{transition:none;animation:none!important}.interactive-control:hover,.interactive-control:active{transform:none}}
+
+/* Keep the floating WhatsApp contact badge fixed to the screen edge */
+.whatsapp.interactive-control{position:fixed;z-index:50;bottom:22px;right:22px;left:auto;display:grid;place-items:center}
+[dir=rtl] .whatsapp.interactive-control{right:auto;left:22px}
+@media(max-width:560px){.whatsapp.interactive-control{bottom:18px;right:18px}[dir=rtl] .whatsapp.interactive-control{right:auto;left:18px}}
 </style></head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap nav"><a class="brand" href="#top">web<i>.</i>code</a><nav class="links" id="primary-navigation" aria-label="Primary navigation"><a href="#work" data-en="Selected work" data-ar="أعمال مختارة">Selected work</a><a href="#services" data-en="What we do" data-ar="خدماتنا">What we do</a><a href="#process" data-en="Our approach" data-ar="منهجيتنا">Our approach</a><a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a></nav><div style="display:flex;align-items:center;gap:18px"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">☰</button><label class="sr-only" for="lang">Choose language</label><select class="lang" id="lang" aria-label="Choose language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option></select><a class="nav-cta" href="#contact" data-en="START A PROJECT ↗" data-ar="ابدأ مشروعك ↗">START A PROJECT ↗</a></div></div></header>
