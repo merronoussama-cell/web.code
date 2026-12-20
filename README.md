@@ -25,4 +25,4 @@ WhatsApp: https://wa.me/212707264320
 Open `index.html` in a browser. No build step or package installation is required.
 
 ## Deployment
-This project is not approved for publication yet. Do not deploy or publish it until the project owner explicitly approves.
+Publication has been approved by the project owner. Deploy the static site from the `main` branch using Vercel. The project uses `index.html` at the repository root and requires no build command or environment variables.
